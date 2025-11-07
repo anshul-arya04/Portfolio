@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anshul Arya | MERN Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<style>
+/* --- Professional Dark Mode Styles (Teal/Cyan Accent) --- */
+:root {
+    /* DARK MODE (Default) */
+    --primary-color: #00BCD4; /* Cyan Accent */
+    --background-color: #101827; /* Deep Dark Blue */
+    --card-bg-color: #1e293b; /* Slate Blue Card BG */
+    --text-color: #f1f5f9; /* Light Text */
+    --secondary-text-color: #A1A1AA; /* Muted Text */
+    --border-color: rgba(0, 188, 212, 0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* --- General Components & Layouts --- */
+.section { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+.section-alt { background: var(--card-bg-color); }
+.section-title { text-align: center; font-size: 3rem; color: var(--text-color); margin-bottom: 0.5rem; }
+.section-subtitle { text-align: center; color: var(--primary-color); font-weight: 500; margin-bottom: 4rem; letter-spacing: 2px; text-transform: uppercase; }
+.highlight { color: var(--primary-color); font-weight: 600; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 14px 32px; border-radius: 5px; text-decoration: none; margin: 0 0.75rem; transition: all 0.3s; font-weight: 600; letter-spacing: 0.5px; border: 2px solid transparent; cursor: pointer; }
+.btn-primary { background: var(--primary-color); color: var(--background-color); border-color: var(--primary-color); }
+.btn-primary:hover { background: transparent; color: var(--primary-color); box-shadow: 0 0 15px var(--border-color); }
+.btn-secondary { background: transparent; color: var(--primary-color); border-color: var(--primary-color); }
+.btn-secondary:hover { background: var(--primary-color); color: var(--background-color); }
+
+
+/* --- Navigation Bar (Sticky) --- */
+nav {
+    position: sticky;
+    width: 100%;
+    background: var(--background-color);
+    backdrop-filter: blur(5px);
+    padding: 1rem 0;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+/* Logo/Initials (AS) */
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    letter-spacing: 1px;
+}
+.nav-menu { display: flex; list-style: none; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.nav-link { color: var(--secondary-text-color); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s; padding: 0.5rem 0; }
+.nav-link:hover { color: var(--primary-color); }
+
+
+/* --- Hero Section & About --- */
+.hero { min-height: 90vh; display: flex; align-items: center; justify-content: center; padding-top: 100px; }
+.hero-container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+.greeting { color: var(--primary-color); font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: 1px; }
+.hero-title { font-size: 4.5rem; color: var(--text-color); font-weight: 800; margin-bottom: 1rem; line-height: 1.1; }
+.hero-subtitle { 
+    font-size: 2rem; color: var(--primary-color); font-weight: 600; margin-bottom: 2rem; min-height: 3rem; display: block; 
+    border-right: 2px solid var(--primary-color); 
+    padding-right: 5px;
+}
+.hero-description { color: var(--secondary-text-color); max-width: 700px; margin: 0 auto 3rem auto; }
+.hero-buttons { display: flex; justify-content: center; flex-wrap: wrap; }
+
+.about-content { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: center; }
+.about-image { position: relative; border-radius: 10px; overflow: hidden; padding: 1rem; background: var(--card-bg-color); border: 1px solid var(--border-color); }
+.about-image img { 
+    width: 100%; 
+   
+    object-fit: cover; 
+    border-radius: 5px; 
+}
+.about-text h3 { font-size: 1.8rem; color: var(--text-color); margin-bottom: 1rem; }
+.about-text p { margin-bottom: 1.5rem; color: var(--secondary-text-color); }
+
+
+/* --- Tech, Tools, Skills, and Projects Grid Styles (Kept Same) --- */
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1.5rem;
+    text-align: center;
+}
+.tech-item {
+    padding: 1.5rem 0.5rem;
+    background: var(--card-bg-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.tech-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px var(--border-color);
+}
+.tech-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+.tech-name {
+    display: block;
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+/* Skills Grid Styles (Kept Same) */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+.skill-card {
+    padding: 2rem;
+    background: var(--card-bg-color);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 188, 212, 0.2);
+}
+.skill-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.skill-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 188, 212, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.skill-icon i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+.skill-title {
+    font-size: 1.4rem;
+    color: var(--primary-color);
+}
+.skill-description {
+    color: var(--secondary-text-color);
+    font-size: 0.95rem;
+}
+
+/* Education Timeline Style (Kept Same) */
+.education-timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+.education-timeline::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    background: var(--primary-color);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1px;
+    z-index: 1;
+}
+.timeline-card {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+}
+.timeline-card::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    right: -8px;
+    background: var(--background-color);
+    border: 2px solid var(--primary-color);
+    top: 15px;
+    border-radius: 50%;
+    z-index: 2;
+}
+.timeline-card-content {
+    padding: 20px 30px;
+    background: var(--card-bg-color);
+    position: relative;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: box-shadow 0.3s;
+}
+.timeline-card-content:hover {
+    box-shadow: 0 5px 15px rgba(0, 188, 212, 0.2);
+}
+.timeline-card-content h3 {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+.timeline-card-content p {
+    color: var(--secondary-text-color);
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+}
+.timeline-card-content span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.left { left: 0; }
+.right { left: 50%; }
+
+.left::after { left: auto; right: -8px; }
+.right::after { right: auto; left: -8px; }
+
+/* Project Styles (Kept Same) */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
+.project-card { 
+    background: var(--card-bg-color); 
+    border-radius: 10px; 
+    border: 1px solid var(--border-color); 
+    transition: transform 0.3s, box-shadow 0.3s; 
+    overflow: hidden; 
+    display: flex; 
+    flex-direction: column;
+}
+.project-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0, 188, 212, 0.2); }
+.project-image { 
+    padding: 2rem; 
+    background: var(--background-color); 
+    border-bottom: 1px solid var(--border-color); 
+    position: relative; 
+    text-align: center; 
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.project-image i { font-size: 4rem; color: var(--primary-color); }
+.project-badge { position: absolute; top: 1rem; right: 1rem; background: #ef4444; color: white; padding: 0.2rem 0.6rem; border-radius: 5px; font-size: 0.8rem; font-weight: 600; }
+.project-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.project-title { font-size: 1.5rem; color: var(--text-color); margin-bottom: 0.75rem; }
+.project-description { color: var(--secondary-text-color); margin-bottom: 1rem; flex-grow: 1; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.tag { background: rgba(0, 188, 212, 0.1); color: var(--primary-color); padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500; }
+.project-links { display: flex; justify-content: space-between; gap: 1rem; }
+.project-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0;
+    text-decoration: none;
+    color: var(--secondary-text-color);
+    font-weight: 500;
+    transition: color 0.3s;
+    width: 50%;
+    text-align: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+.project-link:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Certifications Slider (Kept Same) */
+.slider-wrapper { position: relative; max-width: 1000px; margin: 0 auto; padding: 0 40px; }
+.certifications-slider { 
+    display: flex; 
+    gap: 1.5rem; 
+    overflow-x: auto; 
+    scroll-behavior: smooth; 
+    -webkit-overflow-scrolling: touch; 
+    width: 100%; 
+    padding-bottom: 1rem;
+    scroll-snap-type: x mandatory;
+}
+.certification-card { 
+    flex: 0 0 calc(33.333% - 1rem); 
+    min-width: 300px; 
+    scroll-snap-align: start; 
+    padding: 1.5rem; 
+    background: var(--card-bg-color); 
+    border-radius: 8px; 
+    border: 1px solid var(--border-color); 
+    transition: transform 0.3s; 
+    display: flex; 
+    flex-direction: column;
+}
+.certification-card:hover { transform: translateY(-5px); }
+
+.cert-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.cert-icon { 
+    font-size: 1.5rem; 
+    color: var(--primary-color); 
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%; 
+    background: rgba(0, 188, 212, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cert-title { font-size: 1.1rem; color: var(--text-color); }
+.cert-issuer { font-size: 0.9rem; color: var(--secondary-text-color); }
+.cert-date { font-size: 0.9rem; color: var(--text-color); font-weight: 500; margin-top: auto; padding-top: 1rem; border-top: 1px dashed var(--border-color); }
+.cert-date i { color: var(--primary-color); margin-right: 0.5rem; }
+
+.slider-btn { 
+    position: absolute; 
+    top: 50%; 
+    transform: translateY(calc(-50% - 10px));
+    background: var(--primary-color); 
+    color: var(--background-color); 
+    border: none; 
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%; 
+    cursor: pointer; 
+    z-index: 10; 
+    transition: background 0.3s; 
+    font-size: 1rem; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); 
+    opacity: 0.8;
+}
+.slider-btn:hover { background: var(--text-color); color: var(--background-color); opacity: 1; }
+.prev-btn { left: 0; }
+.next-btn { right: 0; }
+
+/* Contact Section (Kept Same) */
+.contact-container { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; padding: 3rem; background: var(--card-bg-color); border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2); }
+.contact-form label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-color); }
+.contact-form input, .contact-form textarea { 
+    width: 100%; 
+    padding: 12px; 
+    margin-bottom: 1.5rem; 
+    border: 1px solid var(--border-color); 
+    border-radius: 6px; 
+    background: var(--background-color); 
+    color: var(--text-color); 
+    transition: border-color 0.3s; 
+    resize: vertical;
+}
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--primary-color); outline: none; }
+.contact-details h3 { font-size: 1.5rem; color: var(--primary-color); margin-bottom: 1.5rem; }
+.contact-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; color: var(--secondary-text-color); }
+.contact-item i { font-size: 1.2rem; color: var(--primary-color); }
+.contact-item a { color: var(--secondary-text-color); text-decoration: none; transition: color 0.3s; }
+.contact-item a:hover { color: var(--primary-color); }
+
+/* Footer (Kept Same) */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: var(--background-color);
+    border-top: 1px solid var(--border-color);
+    color: var(--secondary-text-color);
+    font-size: 0.9rem;
+}
+.footer-social {
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+.social-link {
+    font-size: 1.5rem;
+    color: var(--secondary-text-color);
+    transition: color 0.3s;
+}
+.social-link:hover {
+    color: var(--primary-color);
+}
+
+
+/* --- Responsive Design (Kept Same) --- */
+@media (max-width: 968px) {
+    .hero-title { font-size: 3.5rem; }
+    .hero-subtitle { font-size: 1.5rem; }
+    .about-content { grid-template-columns: 1fr; }
+    .about-image { order: -1; }
+    .contact-container { grid-template-columns: 1fr; padding: 2rem; }
+    .certification-card { flex: 0 0 calc(50% - 0.75rem); }
+    .nav-menu { justify-content: center; } 
+    .nav-container { flex-direction: column; gap: 1rem; }
+}
+@media (max-width: 768px) {
+    .section { padding: 80px 15px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 3rem; }
+    .hero-subtitle { font-size: 1.2rem; min-height: 2rem; }
+    .education-timeline::after { left: 31px; }
+    .timeline-card { width: 100%; padding-left: 70px; padding-right: 25px; }
+    .timeline-card::after { left: 23px; }
+    .right { left: 0%; }
+    .left::after { right: auto; left: 23px; }
+    .right::after { left: 23px; }
+    .slider-wrapper { padding: 0 20px; }
+    .slider-btn { display: none; }
+}
+@media (max-width: 600px) {
+    .certification-card { flex: 0 0 100%; }
+    .hero-buttons { flex-direction: column; }
+    .btn { width: 100%; margin: 0.5rem 0; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="nav-logo">AA</div> 
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#tech" class="nav-link">Tech Stack</a></li>
+            <li><a href="#tools" class="nav-link">Tools</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#education" class="nav-link">Education</a></li>
+            <li><a href="#certifications" class="nav-link">Certifications</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <div class="hero-container">
+        <div class="hero-content">
+            <div class="greeting">👋 Hello, I'm</div>
+            <h1 class="hero-title">Anshul Arya</h1>
+            <h2 class="hero-subtitle" id="typingText"></h2>
+            <p class="hero-description">
+                I engineer scalable full-stack applications with the <span class="highlight">MERN stack</span> (MongoDB, Express, React, Node.js). Every project is an opportunity to deliver **clean, efficient, and robust* code that powers modern web solutions.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    <span>View My Work</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <span>Get In Touch</span>
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="section">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">Get to know me better</p>
+    <div class="about-content">
+        <div class="about-image">
+            <img src=".\Anshul.png" alt="Anshul Arya">
+        </div>
+        <div class="about-text">
+            <h3>Who Am I?</h3>
+            <p>
+                Hello! I'm <span class="highlight">Anshul Arya</span>, a passionate and detail-oriented
+                <span class="highlight">MERN Stack Developer</span> who enjoys turning complex problems into elegant,
+                efficient, and scalable solutions.
+            </p>
+            <p>
+                My expertise lies in <span class="highlight">Node.js, Express, React, and MongoDB</span>.
+                I've developed multiple full-stack projects including a <span class="highlight">Real-time Chat Application</span>
+                and an <span class="highlight">E-commerce Platform</span>, where I focused on responsive design,
+                API development, and state management.
+            </p>
+            <p>
+                Currently, I'm expanding my knowledge into <span class="highlight">Cloud Services (AWS/Azure)</span>
+                to effectively deploy and manage scalable, dynamic web applications globally.
+            </p>
+            <a href="Anshul_CV.pdf" class="btn btn-primary" download style="margin-left: 0;">
+                <i class="fas fa-download"></i>
+                <span>Download Resume</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="section section-alt">
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-subtitle">Check out my recent work</p>
+    <div class="projects-grid">
+        <div class="project-card">
+            <div class="project-image">
+                <i class="fas fa-comments"></i> 
+                <div class="project-badge">Featured</div>
+            </div>
+            <div class="project-content">
+                <h3 class="project-title">Real-Time Chat Application</h3>
+                <p class="project-description">
+                    A responsive, full-stack chat application featuring user authentication, one-on-one messaging, and real-time updates using WebSockets (Socket.IO).
+                </p>
+                <div class="project-tags">
+                    <span class="tag">React</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Express.js</span>
+                    <span class="tag">MongoDB</span>
+                    <span class="tag">Socket.IO</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank" class="project-link">
+                        <i class="fab fa-github"></i>
+                        <span>View Code</span>
+                    </a>
+                    <a href="#" class="project-link">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>Live Demo</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-image">
+                <i class="fas fa-shopping-cart"></i> 
+                <div class="project-badge">Latest</div>
+            </div>
+            <div class="project-content">
+                <h3 class="project-title">Full-Stack E-commerce Platform</h3>
+                <p class="project-description">
+                    A multi-functional e-commerce site with product listing, user reviews, cart functionality, and integrated payment gateway (e.g., Stripe/Razorpay mockup).
+                </p>
+                <div class="project-tags">
+                    <span class="tag">React/Redux</span>
+                    <span class="tag">Node/Express</span>
+                    <span class="tag">MongoDB Atlas</span>
+                    <span class="tag">JWT Auth</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/anshul-arya04/DressUp-ecommerce" target="_blank" class="project-link">
+                        <i class="fab fa-github"></i>
+                        <span>View Code</span>
+                    </a>
+                    <a href="https://dress-up-ecommerce.vercel.app/" class="project-link">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>Live Demo</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="tech" class="section">
+    <h2 class="section-title">Tech Stack</h2>
+    <p class="section-subtitle">Technologies I work with</p>
+    
+    <div class="tech-grid">
+        <div class="tech-item">
+            <i class="fab fa-react tech-icon"></i>
+            <span class="tech-name">React</span>
+        </div>
+        <div class="tech-item">
+            <i class="fab fa-node-js tech-icon"></i>
+            <span class="tech-name">Node.js</span>
+        </div>
+        <div class="tech-item">
+            <i class="fas fa-database tech-icon" style="color: #4DB33D;"></i> 
+            <span class="tech-name">MongoDB</span>
+        </div>
+        <div class="tech-item">
+            <i class="fas fa-bolt tech-icon"></i> 
+            <span class="tech-name">Express.js</span>
+        </div>
+        <div class="tech-item">
+            <i class="fab fa-js-square tech-icon"></i>
+            <span class="tech-name">JavaScript</span>
+        </div>
+        <div class="tech-item">
+            <i class="fab fa-html5 tech-icon"></i>
+            <span class="tech-name">HTML5</span>
+        </div>
+        <div class="tech-item">
+            <i class="fab fa-css3-alt tech-icon"></i>
+            <span class="tech-name">CSS3</span>
+        </div>
+        <div class="tech-item">
+            <i class="fas fa-server tech-icon"></i>
+            <span class="tech-name">REST API</span>
+        </div>
+        <div class="tech-item">
+            <i class="fas fa-sitemap tech-icon"></i>
+            <span class="tech-name">Redux</span>
+        </div>
+        <div class="tech-item">
+            <i class="fas fa-globe tech-icon"></i>
+            <span class="tech-name">Vercel/Netlify</span>
+        </div>
+    </div>
+</section>
+
+<section id="tools" class="section section-alt">
+    <h2 class="section-title">Development Tools</h2>
+    <p class="section-subtitle">Tools I use daily</p>
+    
+    <div class="tech-grid">
+        <div class="tech-item">
+            <i class="fas fa-code tech-icon"></i>
+            <span class="tech-name">VS Code</span>
+        </div>
+        <div class="tech-item">
+            <i class="fas fa-terminal tech-icon"></i>
+            <span class="tech-name">Node CLI</span>
+        </div>
+        <div class="tech-item">
+            <i class="fas fa-database tech-icon"></i>
+            <span class="tech-name">MongoDB Compass</span>
+        </div>
+        <div class="tech-item">
+            <i class="fas fa-rocket tech-icon"></i>
+            <span class="tech-name">Postman</span>
+        </div>
+        <div class="tech-item">
+            <i class="fab fa-git-alt tech-icon"></i>
+            <span class="tech-name">Git</span>
+        </div>
+        <div class="tech-item">
+            <i class="fab fa-github tech-icon"></i>
+            <span class="tech-name">GitHub</span>
+        </div>
+        <div class="tech-item">
+            <i class="fas fa-cloud tech-icon"></i>
+            <span class="tech-name">MongoDB Atlas</span>
+        </div>
+        <div class="tech-item">
+            <i class="fas fa-laptop-code tech-icon"></i>
+            <span class="tech-name">NPM/Yarn</span>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="section">
+    <h2 class="section-title">My Skills</h2>
+    <p class="section-subtitle">What I specialize in</p>
+    
+    <div class="skills-grid">
+        <div class="skill-card">
+            <div class="skill-header">
+                <div class="skill-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h3 class="skill-title">MERN Full Stack Development</h3>
+            </div>
+            <p class="skill-description">
+                Expertise in building scalable, end-to-end web applications using MongoDB, Express.js, React, and Node.js. Proficient in designing and consuming robust RESTful APIs.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-header">
+                <div class="skill-icon">
+                    <i class="fab fa-react"></i>
+                </div>
+                <h3 class="skill-title">Frontend Development (React)</h3>
+            </div>
+            <p class="skill-description">
+                Creating dynamic, state-of-the-art user interfaces with React, leveraging modern hooks, Redux for state management, and ensuring a highly responsive user experience.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-header">
+                <div class="skill-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h3 class="skill-title">Database & Backend Architecture</h3>
+            </div>
+            <p class="skill-description">
+                Designing efficient, flexible schemas with MongoDB and building secure, performant backend logic with Node.js and Express, focusing on authentication (JWT) and routing.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="certifications" class="section">
+    <h2 class="section-title">Certifications & Achievements</h2>
+    <p class="section-subtitle">My professional training and accomplishments</p>
+
+    <div class="slider-wrapper">
+        <button id="cert-prev" class="slider-btn prev-btn" aria-label="Previous Certification"><i class="fas fa-chevron-left"></i></button>
+
+        <div class="certifications-slider" id="certifications-slider">
+
+            <div class="certification-card">
+                <div class="cert-header">
+                    <div class="cert-icon"> <i class="fab fa-react"></i> </div>
+                    <div>
+                        <h3 class="cert-title">ReactJS Development Certification</h3>
+                        <p class="cert-issuer">Meta Certified Developer</p>
+                    </div>
+                </div>
+                <p class="cert-date"> <i class="fas fa-calendar-check"></i> Issued: January 2024 </p>
+            </div>
+
+            <div class="certification-card">
+                <div class="cert-header">
+                    <div class="cert-icon"> <i class="fab fa-node-js"></i> </div>
+                    <div>
+                        <h3 class="cert-title">Node.js and Express Backend</h3>
+                        <p class="cert-issuer">Academind</p>
+                    </div>
+                </div>
+                <p class="cert-date"> <i class="fas fa-calendar-check"></i> Issued: March 2024 </p>
+            </div>
+
+            <div class="certification-card">
+                <div class="cert-header">
+                    <div class="cert-icon"> <i class="fas fa-award"></i> </div>
+                    <div>
+                        <h3 class="cert-title">MERN Stack Hackathon Winner</h3>
+                        <p class="cert-issuer">Inter-College Competition</p>
+                    </div>
+                </div>
+                <p class="cert-date"> <i class="fas fa-calendar-check"></i> Achieved: April 2023 </p>
+            </div>
+
+            <div class="certification-card">
+                <div class="cert-header">
+                    <div class="cert-icon"> <i class="fas fa-database"></i> </div>
+                    <div>
+                        <h3 class="cert-title">MongoDB Data Management</h3>
+                        <p class="cert-issuer">MongoDB University</p>
+                    </div>
+                </div>
+                <p class="cert-date"> <i class="fas fa-calendar-check"></i> Issued: February 2024 </p>
+            </div>
+            
+            <div class="certification-card">
+                <div class="cert-header">
+                    <div class="cert-icon"> <i class="fas fa-network-wired"></i> </div>
+                    <div>
+                        <h3 class="cert-title">Full Stack Web Development</h3>
+                        <p class="cert-issuer">The Complete 2024 Bootcamp</p>
+                    </div>
+                </div>
+                <p class="cert-date"> <i class="fas fa-calendar-check"></i> Issued: April 2024 </p>
+            </div>
+
+        </div>
+
+        <button id="cert-prev" class="slider-btn prev-btn" aria-label="Previous Certification"><i class="fas fa-chevron-left"></i></button>
+        <button id="cert-next" class="slider-btn next-btn" aria-label="Next Certification"><i class="fas fa-chevron-right"></i></button>
+    </div>
+</section>
+
+<section id="education" class="section section-alt">
+    <h2 class="section-title">Education</h2>
+    <p class="section-subtitle">My academic journey</p>
+    
+    <div class="education-timeline">
+        
+        <div class="timeline-card left">
+            <div class="timeline-card-content">
+                <h3>Master of Computer Applications (MCA) </h3>
+                <p>Lovely Professional University, Phagwara, Punjab</p>
+                <p style="color: var(--primary-color);"></p>
+                <span>2025 -2027 (Pursuing) </span>
+            </div>
+        </div>
+
+        <div class="timeline-card right">
+            <div class="timeline-card-content">
+                <h3>Bachelor of Computer Applications (BCA)</h3>
+                <p>Dr. Bhimrao Ambedkar University, Agra</p>
+                <p style="color: var(--primary-color);">75%</p>
+                <span>2022 - 2025</span>
+            </div>
+        </div>
+        
+        <div class="timeline-card left">
+            <div class="timeline-card-content">
+                <h3>Intermediate</h3>
+                <p>C.P.V.N. Inter College Kaimganj (F.B.D.)</p>
+                <p style="color: var(--primary-color);">73%</p>
+                <span>2018 - 2020</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<section id="contact" class="section section-alt">
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-subtitle">Let's build something great together!</p>
+
+    <div class="contact-container">
+        <div class="contact-form">
+            <form id="contactForm" action="mailto:anshularya044@gmail.com" method="post" enctype="text/plain">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required></textarea>
+
+                <button type="submit" class="btn btn-primary" style="margin: 0; width: 100%;">
+                    <span>Send Message</span>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+
+        <div class="contact-details">
+            <h3>Contact Information</h3>
+            <p style="margin-bottom: 2rem; color: var(--secondary-text-color);">
+                I'm currently seeking new opportunities and open to collaborations. Feel free to reach out directly.
+            </p>
+
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:anshularya044@gmail.com">anshularya044@gmail.com</a>
+            </div>
+
+            <!-- <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <a href="tel:+919876543210">+91 98765 43210 (India)</a>
+            </div> -->
+
+            <div class="contact-item">
+                <i class="fab fa-linkedin"></i>
+                <a href="https://www.linkedin.com/in/anshul-arya-9677172b4" target="_blank">Anshul Arya on LinkedIn</a> 
+            </div>
+
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Amritsar, Punjab, India</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+---
+
+<footer>
+    <div class="footer-social">
+        <a href="#" target="_blank" class="social-link">
+            <i class="fab fa-github"></i>
+        </a>
+        <a href="#" target="_blank" class="social-link">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:anshularya044@gmail.com" class="social-link">
+            <i class="fas fa-envelope"></i>
+        </a>
+    </div>
+    <p>&copy; 2025 Anshul Arya. All rights reserved.</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // --- Feature: Typing Animation for Hero Title (Kept Same) ---
+    const titles = [ "MERN Stack Developer", "Full Stack Developer", "React Specialist" ];
+    let titleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingElement = document.getElementById('typingText');
+    const typingSpeed = 100;
+    const deletingSpeed = 50;
+    const pauseTime = 2000;
+
+    function typeText() {
+        const currentTitle = titles[titleIndex];
+        if (isDeleting) {
+            typingElement.textContent = currentTitle.substring(0, charIndex - 1);
+            charIndex--;
+        } else {
+            typingElement.textContent = currentTitle.substring(0, charIndex + 1);
+            charIndex++;
+        }
+        let timeout = isDeleting ? deletingSpeed : typingSpeed;
+        if (!isDeleting && charIndex === currentTitle.length) {
+            timeout = pauseTime;
+            isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            titleIndex = (titleIndex + 1) % titles.length;
+        }
+        setTimeout(typeText, timeout);
+    }
+    typeText();
+
+    // --- Feature: Certifications Slider Controls (Kept Same) ---
+    const slider = document.getElementById('certifications-slider');
+    const prevBtn = document.getElementById('cert-prev');
+    const nextBtn = document.getElementById('cert-next');
+    const scrollAmount = 350; // Adjust based on card width + gap
+
+    prevBtn.addEventListener('click', () => {
+        slider.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', () => {
+        slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    });
+});
+</script>
+</body>
+</html>
